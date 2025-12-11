@@ -1,0 +1,227 @@
+/* ===========================
+   VARIÁVEIS DE CORES E BASE
+   =========================== */
+   :root {
+    --azul-principal: #01662e;
+    --cinza-claro: #f4f4f4;
+    --cinza-escuro: #333;
+    --branco: #fff;
+    --sombra: rgba(0,0,0,0.1);
+}
+
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--cinza-claro);
+    color: var(--cinza-escuro);
+    line-height: 1.6;
+}
+
+/* ===========================
+   HEADER (mesmo padrão index)
+   =========================== */
+.header {
+    background: var(--azul-principal);
+    color: var(--branco);
+    padding: 15px 0;
+    box-shadow: 0 2px 6px var(--sombra);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+    color: var(--branco);
+    text-decoration: none;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-links li a {
+    color: var(--branco);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-links li a:hover {
+    opacity: 0.8;
+}
+
+/* Avatar usuário */
+.user-menu {
+    position: relative;
+    cursor: pointer;
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid var(--branco);
+    object-fit: cover;
+}
+
+.user-dropdown {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 50px;
+    background: var(--branco);
+    border-radius: 8px;
+    box-shadow: 0 3px 10px var(--sombra);
+    overflow: hidden;
+    min-width: 160px;
+    z-index: 10;
+}
+
+.user-dropdown a {
+    display: block;
+    padding: 10px 15px;
+    color: var(--cinza-escuro);
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.user-dropdown a:hover {
+    background: var(--cinza-claro);
+}
+
+/* Mostrar dropdown quando ativo */
+.user-menu.active .user-dropdown {
+    display: block;
+}
+
+/* ===========================
+   CONTEÚDO LIVRO
+   =========================== */
+.main-content {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 20px;
+}
+
+.book-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    background: var(--branco);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px var(--sombra);
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+.book-image img {
+    max-width: 280px;
+    border-radius: 10px;
+    object-fit: cover;
+    box-shadow: 0 3px 10px var(--sombra);
+}
+
+.book-info {
+    flex: 1;
+    min-width: 250px;
+}
+
+.book-info h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: var(--azul-principal);
+}
+
+.book-info p {
+    margin: 6px 0;
+    font-size: 16px;
+}
+
+.book-description {
+    margin-top: 15px;
+    line-height: 1.6;
+    font-size: 15px;
+    color: #555;
+}
+
+/* ===========================
+   BOTÕES
+   =========================== */
+.book-actions {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.btn-download {
+    display: inline-block;
+    background: var(--azul-principal);
+    color: var(--branco);
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-download:hover {
+    background: #024a20;
+}
+
+.btn-secondary {
+    display: inline-block;
+    background: #ddd;
+    color: #333;
+    padding: 12px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn-secondary:hover {
+    background: #bbb;
+}
+
+/* ===========================
+   RESPONSIVIDADE
+   =========================== */
+@media (max-width: 768px) {
+    .book-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .book-image img {
+        max-width: 200px;
+    }
+
+    .book-info h1 {
+        font-size: 24px;
+    }
+}
+
+/* ===========================
+   ANIMAÇÕES
+   =========================== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
