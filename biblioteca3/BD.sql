@@ -146,7 +146,9 @@ SET `foto_perfil` = 'uploads/profiles/fotopadrao.jpg'
 WHERE `foto_perfil` IS NULL OR `foto_perfil` = '';
 
 INSERT INTO `usuarios` (`nome`, `email`, `senha`, `tipo_usuario`) VALUES
-('Nicolas', 'nicolasclaytonparpinelli@gmail.com', '$2y$10$EwIaR4t1vQzI9I6qhkUuU.1A6P8dcyNOEvBQjBQ3/VTxEQVZRLZzO', 'admin');
+-- Contas de demonstração: admin@biblioteca.com / admin123 e usuario@teste.com / 123456
+('Administrador', 'admin@biblioteca.com', '$2y$10$XGgI.1mKpyWekFKwHN09g.pqfsVNPgxCAnwHGLg/QaaTno6tDy7u2', 'admin'),
+('Usuário Teste', 'usuario@teste.com', '$2y$10$izxEN6532.HcnQXLfqdH.egZh4yYBa0eIHw6MBpxIee5pUJjoxOu2', 'usuario');
 
 -- Criar índices para melhor performance
 CREATE INDEX idx_livros_categoria ON livros(categoria);
